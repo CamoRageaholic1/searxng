@@ -19,5 +19,5 @@ myst-parser==2.0.0
 linuxdoc==20230827
 aiounittest==1.4.2
 yamllint==1.32.0
-wlc==1.13
+wlc==2.0.1
 coloredlogs==15.0.1
