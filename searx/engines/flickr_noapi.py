@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Flickr (Images)
-
-"""
+"""Flickr (Images)"""
 
 from typing import TYPE_CHECKING
 

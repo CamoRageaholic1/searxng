@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- ArXiV (Scientific preprints)
+ArXiV (Scientific preprints)
 """
 
 from lxml import etree

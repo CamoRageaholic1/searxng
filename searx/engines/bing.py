@@ -25,6 +25,7 @@ category for the Chinese market.
 .. _search-APIs: https://learn.microsoft.com/en-us/bing/search-apis/
 
 """
+
 # pylint: disable=too-many-branches, invalid-name
 
 from typing import TYPE_CHECKING

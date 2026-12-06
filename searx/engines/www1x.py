@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""1x (Images)
-
-"""
+"""1x (Images)"""
 
 from urllib.parse import urlencode, urljoin
 from lxml import html, etree

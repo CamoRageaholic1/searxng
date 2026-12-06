@@ -44,7 +44,6 @@ authentication configured to read from ``my-index`` index.
 from json import loads, dumps
 from searx.exceptions import SearxEngineAPIException
 
-
 base_url = 'http://localhost:9200'
 username = ''
 password = ''

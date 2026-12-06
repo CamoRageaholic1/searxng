@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Deviantart (Images)
-
-"""
+"""Deviantart (Images)"""
 
 import urllib.parse
 from lxml import html

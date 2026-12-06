@@ -3,7 +3,6 @@ from operator import mul
 
 from flask_babel import gettext
 
-
 keywords = ('min', 'max', 'avg', 'sum', 'prod')
 
 

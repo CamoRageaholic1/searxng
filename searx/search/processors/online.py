@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
 
-"""Processors for engine-type: ``online``
+"""Processors for engine-type: ``online``"""
 
-"""
 # pylint: disable=use-dict-literal
 
 from timeit import default_timer

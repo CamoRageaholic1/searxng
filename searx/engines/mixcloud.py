@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Mixcloud (Music)
-
-"""
+"""Mixcloud (Music)"""
 
 from urllib.parse import urlencode
 from dateutil import parser

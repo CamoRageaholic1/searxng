@@ -7,7 +7,6 @@ from searx.exceptions import SearxSettingsException
 from searx import settings_loader
 from tests import SearxTestCase
 
-
 test_dir = abspath(dirname(__file__))
 
 

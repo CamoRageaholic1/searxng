@@ -36,7 +36,6 @@ Here is a simple example to query a Meilisearch instance:
 
 from json import loads, dumps
 
-
 base_url = 'http://localhost:7700'
 index = ''
 auth_key = ''

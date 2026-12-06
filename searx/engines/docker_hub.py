@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Docker Hub (IT)
+"""Docker Hub (IT)"""
 
-"""
 # pylint: disable=use-dict-literal
 
 from json import loads

@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Semantic Scholar (Science)
-"""
+"""Semantic Scholar (Science)"""
 
 from json import dumps, loads
 from datetime import datetime

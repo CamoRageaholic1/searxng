@@ -23,6 +23,7 @@ The ``ip_lists`` method implements IP :py:obj:`block- <block_ip>` and
    ]
 
 """
+
 # pylint: disable=unused-argument
 
 from __future__ import annotations

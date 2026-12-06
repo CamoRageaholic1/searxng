@@ -8,7 +8,6 @@ from searx.search import EngineRef
 from searx.webadapter import validate_engineref_list
 from tests import SearxTestCase
 
-
 PRIVATE_ENGINE_NAME = 'general private offline'
 TEST_ENGINES = [
     {

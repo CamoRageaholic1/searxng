@@ -12,6 +12,7 @@ the User-Agent_ header is unset or matches the regular expression
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent
 
 """
+
 # pylint: disable=unused-argument
 
 from __future__ import annotations
@@ -26,7 +27,6 @@ import werkzeug
 
 from searx.tools import config
 from ._helpers import too_many_requests
-
 
 USER_AGENT = (
     r'('

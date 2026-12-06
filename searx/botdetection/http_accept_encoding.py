@@ -14,6 +14,7 @@ bot if the Accept-Encoding_ header ..
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Encoding
 
 """
+
 # pylint: disable=unused-argument
 
 from __future__ import annotations

@@ -124,7 +124,7 @@ def response(resp):
 
         # facilitate preview support for known mime types
         if 'mtype' in result and '/' in result['mtype']:
-            (mtype, subtype) = result['mtype'].split('/')
+            mtype, subtype = result['mtype'].split('/')
             item['mtype'] = mtype
             item['subtype'] = subtype
 

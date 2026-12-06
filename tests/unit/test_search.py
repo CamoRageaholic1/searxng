@@ -7,7 +7,6 @@ from searx.search import SearchQuery, EngineRef
 from searx import settings
 from tests import SearxTestCase
 
-
 SAFESEARCH = 0
 PAGENO = 1
 PUBLIC_ENGINE_NAME = 'general dummy'

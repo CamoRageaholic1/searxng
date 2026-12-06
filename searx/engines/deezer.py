@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Deezer (Music)
+Deezer (Music)
 """
 
 from json import loads
@@ -24,6 +24,7 @@ paging = True
 url = 'https://api.deezer.com/'
 search_url = url + 'search?{query}&index={offset}'
 iframe_src = "https://www.deezer.com/plugins/player?type=tracks&id={audioid}"
+
 
 # do search-request
 def request(query, params):

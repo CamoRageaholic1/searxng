@@ -3,7 +3,6 @@ from flask_babel import gettext
 import re
 from searx import settings
 
-
 regex = re.compile(r'10\.\d{4,9}/[^\s]+')
 
 name = gettext('Open Access DOI rewrite')

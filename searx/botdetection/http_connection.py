@@ -11,6 +11,7 @@ the Connection_ header is set to ``close``.
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Connection
 
 """
+
 # pylint: disable=unused-argument
 
 from __future__ import annotations

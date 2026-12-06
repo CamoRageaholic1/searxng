@@ -16,6 +16,7 @@ https://duckduckgo.com/bv2.js ), but most probably it will requires to update
 RE_BANG_VERSION
 
 """
+
 # pylint: disable=C0116
 
 import json

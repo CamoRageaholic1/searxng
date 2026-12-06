@@ -13,6 +13,7 @@ Accept_ header ..
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept
 
 """
+
 # pylint: disable=unused-argument
 
 from __future__ import annotations

@@ -3,7 +3,6 @@ from os.path import realpath, dirname, join, isdir
 from searx.utils import load_module
 from collections import defaultdict
 
-
 answerers_dir = dirname(realpath(__file__))
 
 

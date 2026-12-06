@@ -18,7 +18,6 @@ from .network import get_network, initialize, check_network_configuration  # pyl
 from .client import get_loop
 from .raise_for_httperror import raise_for_httperror
 
-
 THREADLOCAL = threading.local()
 """Thread-local data is data for thread specific values."""
 

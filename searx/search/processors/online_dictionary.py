@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Processors for engine-type: ``online_dictionary``
-
-"""
+"""Processors for engine-type: ``online_dictionary``"""
 
 import re
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Nyaa.si (Anime Bittorrent tracker)
+Nyaa.si (Anime Bittorrent tracker)
 """
 
 from lxml import html

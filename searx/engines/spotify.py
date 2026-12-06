@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Spotify (Music)
+Spotify (Music)
 """
 
 from json import loads
@@ -28,6 +28,7 @@ api_client_secret = None
 # search-url
 url = 'https://api.spotify.com/'
 search_url = url + 'v1/search?{query}&type=track&offset={offset}'
+
 
 # do search-request
 def request(query, params):

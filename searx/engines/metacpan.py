@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""metacpan
-"""
+"""metacpan"""
 
 from urllib.parse import urlunparse
 from json import dumps

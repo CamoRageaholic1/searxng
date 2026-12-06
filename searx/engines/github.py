@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Github (IT)
+Github (IT)
 """
 
 from json import loads

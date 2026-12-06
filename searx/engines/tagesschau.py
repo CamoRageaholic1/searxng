@@ -16,6 +16,7 @@ This SearXNG engine uses the `/api2u/search`_ API.
 .. _OpenAPI: https://swagger.io/specification/
 
 """
+
 from typing import TYPE_CHECKING
 
 from datetime import datetime

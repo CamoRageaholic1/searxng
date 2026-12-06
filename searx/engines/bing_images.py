@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Bing-Images: description see :py:obj:`searx.engines.bing`.
-"""
+"""Bing-Images: description see :py:obj:`searx.engines.bing`."""
+
 # pylint: disable=invalid-name
 
 
@@ -14,7 +14,6 @@ from lxml import html
 from searx.enginelib.traits import EngineTraits
 from searx.engines.bing import set_bing_cookies
 from searx.engines.bing import fetch_traits  # pylint: disable=unused-import
-
 
 if TYPE_CHECKING:
     import logging

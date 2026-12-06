@@ -8,7 +8,6 @@ from searx.external_bang import (
 from searx.search import SearchQuery, EngineRef
 from tests import SearxTestCase
 
-
 TEST_DB = {
     'trie': {
         'exam': {

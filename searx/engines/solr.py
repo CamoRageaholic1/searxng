@@ -34,7 +34,6 @@ from json import loads
 from urllib.parse import urlencode
 from searx.exceptions import SearxEngineAPIException
 
-
 base_url = 'http://localhost:8983'
 collection = ''
 rows = 10

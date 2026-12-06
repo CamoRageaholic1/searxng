@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Imgur (images)
-"""
+"""Imgur (images)"""
 
 from urllib.parse import urlencode
 from lxml import html

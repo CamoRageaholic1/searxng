@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
 # pyright: basic
-"""Utility functions for the engines
+"""Utility functions for the engines"""
 
-"""
 import re
 import importlib
 import importlib.util
@@ -27,7 +26,6 @@ from searx.version import VERSION_TAG
 from searx.sxng_locales import sxng_locales
 from searx.exceptions import SearxXPathSyntaxException, SearxEngineXPathException
 from searx import logger
-
 
 logger = logger.getChild('utils')
 

@@ -20,7 +20,6 @@ from typing import Callable
 from searx.redisdb import client as get_redis_client
 from searx.redislib import lua_script_storage
 
-
 logger = logging.getLogger('searx.search.checker')
 
 

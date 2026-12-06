@@ -3,7 +3,6 @@ from searx.engines import load_engines
 from searx.query import RawTextQuery
 from tests import SearxTestCase
 
-
 TEST_ENGINES = [
     {
         'name': 'dummy engine',

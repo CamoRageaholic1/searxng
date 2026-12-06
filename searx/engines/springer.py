@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Springer Nature (science)
-
-"""
+"""Springer Nature (science)"""
 
 from datetime import datetime
 from json import loads

@@ -13,7 +13,6 @@ import searx.search.checker
 from searx.search import PROCESSORS
 from searx.engines import engine_shortcuts
 
-
 # configure logging
 root = logging.getLogger()
 handler = logging.StreamHandler(sys.stdout)

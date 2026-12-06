@@ -11,6 +11,7 @@ if the Accept-Language_ header is unset.
    https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent
 
 """
+
 # pylint: disable=unused-argument
 from __future__ import annotations
 from ipaddress import (

@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Searx preferences implementation.
-"""
+"""Searx preferences implementation."""
 
 # pylint: disable=useless-object-inheritance
 
@@ -21,7 +20,6 @@ from searx.locales import LOCALE_NAMES
 from searx.webutils import VALID_LANGUAGE_CODE
 from searx.engines import DEFAULT_CATEGORY
 
-
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365 * 5  # 5 years
 DOI_RESOLVERS = list(settings['doi_resolvers'])
 
@@ -39,7 +37,6 @@ MAP_STR2BOOL: Dict[str, bool] = OrderedDict(
 
 
 class ValidationException(Exception):
-
     """Exption from ``cls.__init__`` when configuration value is invalid."""
 
 

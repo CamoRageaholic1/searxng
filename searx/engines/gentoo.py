@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Gentoo Wiki
+Gentoo Wiki
 """
 
 from urllib.parse import urlencode, urljoin
@@ -78,6 +78,7 @@ main_langs = {
     'uk': 'Українська',
     'zh': '简体中文',
 }
+
 
 # do search-request
 def request(query, params):

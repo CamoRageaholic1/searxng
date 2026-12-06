@@ -20,7 +20,6 @@ from searx.search.processors import PROCESSORS
 from searx.search.checker import Checker
 from searx.search.checker.scheduler import scheduler_function
 
-
 REDIS_RESULT_KEY = 'SearXNG_checker_result'
 REDIS_LOCK_KEY = 'SearXNG_checker_lock'
 

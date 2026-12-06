@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
-"""Raise exception for an HTTP response is an error.
-
-"""
+"""Raise exception for an HTTP response is an error."""
 
 from searx.exceptions import (
     SearxEngineCaptchaException,

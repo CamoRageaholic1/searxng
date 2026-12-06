@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # lint: pylint
 
-"""Processors for engine-type: ``offline``
-
-"""
+"""Processors for engine-type: ``offline``"""
 
 from .abstract import EngineProcessor
 

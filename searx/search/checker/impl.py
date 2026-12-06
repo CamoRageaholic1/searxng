@@ -19,7 +19,6 @@ from searx.search.models import SearchQuery, EngineRef
 from searx.search.processors import EngineProcessor
 from searx.metrics import counter_inc
 
-
 logger = logger.getChild('searx.search.checker')
 
 HTML_TAGS = [

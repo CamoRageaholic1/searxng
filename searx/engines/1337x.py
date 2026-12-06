@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- 1337x
+1337x
 """
 
 from urllib.parse import quote, urljoin

@@ -2,7 +2,7 @@
 # lint: pylint
 """This module holds the *data* created by::
 
-  make data.all
+make data.all
 
 """
 

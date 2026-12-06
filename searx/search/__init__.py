@@ -24,7 +24,6 @@ from searx.metrics import initialize as initialize_metrics, counter_inc, histogr
 from searx.search.processors import PROCESSORS, initialize as initialize_processors
 from searx.search.checker import initialize as initialize_checker
 
-
 logger = logger.getChild('search')
 
 

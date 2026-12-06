@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- PubMed (Scholar publications)
+PubMed (Scholar publications)
 """
 
 from lxml import etree

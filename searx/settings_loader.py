@@ -10,7 +10,6 @@ import yaml
 
 from searx.exceptions import SearxSettingsException
 
-
 searx_dir = abspath(dirname(__file__))
 
 

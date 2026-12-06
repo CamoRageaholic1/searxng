@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
- Dictzone
+Dictzone
 """
 
 from urllib.parse import urljoin

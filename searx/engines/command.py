@@ -82,7 +82,6 @@ from threading import Thread
 
 from searx import logger
 
-
 engine_type = 'offline'
 paging = True
 command = []
