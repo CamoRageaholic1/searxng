@@ -15,13 +15,12 @@ from python_socks import parse_proxy_url, ProxyConnectionError, ProxyTimeoutErro
 
 from searx import logger
 
-# Optional uvloop (support Python 3.6)
+# Optional uvloop.  uvloop.install() is deprecated since Python 3.12, the event
+# loop of the network thread is created from uvloop directly, see init().
 try:
     import uvloop
 except ImportError:
-    pass
-else:
-    uvloop.install()
+    uvloop = None
 
 
 logger = logger.getChild('searx.network.client')
@@ -30,7 +29,7 @@ SSLCONTEXTS: Dict[Any, SSLContext] = {}
 
 
 def shuffle_ciphers(ssl_context):
-    """Shuffle httpx's default ciphers of a SSL context randomly.
+    """Shuffle the ciphers of a SSL context randomly.
 
     From `What Is TLS Fingerprint and How to Bypass It`_
 
@@ -46,7 +45,7 @@ def shuffle_ciphers(ssl_context):
        https://www.zenrows.com/blog/what-is-tls-fingerprint#how-to-bypass-tls-fingerprinting
 
     """
-    c_list = httpx._config.DEFAULT_CIPHERS.split(':')  # pylint: disable=protected-access
+    c_list = [cipher['name'] for cipher in ssl_context.get_ciphers()]
     sc_list, c_list = c_list[:3], c_list[3:]
     random.shuffle(c_list)
     ssl_context.set_ciphers(":".join(sc_list + c_list))
@@ -55,7 +54,10 @@ def shuffle_ciphers(ssl_context):
 def get_sslcontexts(proxy_url=None, cert=None, verify=True, trust_env=True, http2=False):
     key = (proxy_url, cert, verify, trust_env, http2)
     if key not in SSLCONTEXTS:
-        SSLCONTEXTS[key] = httpx.create_ssl_context(cert, verify, trust_env, http2)
+        # httpx >= 0.28 no longer takes a http2 argument, the ALPN protocols are
+        # set by httpcore.  http2 stays in the cache key so HTTP/1.1 and HTTP/2
+        # transports do not share one SSL context.
+        SSLCONTEXTS[key] = httpx.create_ssl_context(verify=verify, cert=cert, trust_env=trust_env)
     shuffle_ciphers(SSLCONTEXTS[key])
     return SSLCONTEXTS[key]
 
@@ -133,7 +135,6 @@ def get_transport_for_socks_proxy(verify, http2, local_address, proxy_url, limit
         username=proxy_username,
         password=proxy_password,
         rdns=rdns,
-        loop=get_loop(),
         verify=verify,
         http2=http2,
         local_address=local_address,
@@ -145,11 +146,10 @@ def get_transport_for_socks_proxy(verify, http2, local_address, proxy_url, limit
 def get_transport(verify, http2, local_address, proxy_url, limit, retries):
     verify = get_sslcontexts(None, None, verify, True, http2) if verify is True else verify
     return httpx.AsyncHTTPTransport(
-        # pylint: disable=protected-access
         verify=verify,
         http2=http2,
         limits=limit,
-        proxy=httpx._config.Proxy(proxy_url) if proxy_url else None,
+        proxy=httpx.Proxy(proxy_url) if proxy_url else None,
         local_address=local_address,
         retries=retries,
     )
@@ -223,7 +223,7 @@ def init():
     # loop
     def loop_thread():
         global LOOP
-        LOOP = asyncio.new_event_loop()
+        LOOP = uvloop.new_event_loop() if uvloop else asyncio.new_event_loop()
         LOOP.run_forever()
 
     thread = threading.Thread(

@@ -129,7 +129,7 @@ class Request(NamedTuple):
 
     method: str
     url: str
-    kwargs: Dict[str, str] = {}
+    kwargs: Dict[str, str] = {}  # pylint: disable=dangerous-default-value
 
     @staticmethod
     def get(url, **kwargs):

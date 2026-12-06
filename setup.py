@@ -18,7 +18,7 @@ with open('requirements-dev.txt') as f:
 
 setup(
     name='searxng',
-    python_requires=">=3.7",
+    python_requires=">=3.11",
     version=VERSION_TAG,
     description="A privacy-respecting, hackable metasearch engine",
     long_description=long_description,

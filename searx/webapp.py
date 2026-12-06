@@ -217,7 +217,7 @@ def code_highlighter(codelines, language=None):
         lexer = get_lexer_by_name(language, stripall=True)
 
     except Exception as e:  # pylint: disable=broad-except
-        logger.warning("pygments lexer: %s " % e)
+        logger.warning("pygments lexer: %s ", e)
         # if lexer is not found, using default one
         lexer = get_lexer_by_name('text', stripall=True)
 
@@ -277,6 +277,8 @@ def custom_url_for(endpoint: str, **values):
             suffix = "?" + file_hash
     if endpoint == 'info' and 'locale' not in values:
         locale = request.preferences.get_value('locale')
+        # _INFO_PAGES is set at module level, see the end of this file
+        # pylint: disable-next=possibly-used-before-assignment
         if _INFO_PAGES.get_page(values['pagename'], locale) is None:
             locale = _INFO_PAGES.locale_default
         values['locale'] = locale
@@ -1088,7 +1090,7 @@ def image_proxy():
             del resp
             del stream
         except httpx.HTTPError as e:
-            logger.debug('Exception while closing response', e)
+            logger.debug('Exception while closing response: %s', e)
 
     try:
         headers = dict_subset(resp.headers, {'Content-Type', 'Content-Encoding', 'Content-Length', 'Length'})

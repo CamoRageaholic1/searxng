@@ -102,6 +102,7 @@ def response(resp):
             except:
                 pass
 
+        # pylint: disable=possibly-used-before-assignment
         if publishedDate is not None:
             res_dict = {'url': url, 'title': title, 'publishedDate': publishedDate, 'content': content}
         else:

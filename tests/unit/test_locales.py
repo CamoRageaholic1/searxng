@@ -102,10 +102,12 @@ class TestLocales(SearxTestCase):
         # If the user selects a language and there are two locales like the
         # following:
 
-        locale_tag_list = ['fr-BE', 'fr-CH']
+        locale_tag_list = ['fr-CA', 'fr-LU']
 
         # The get_engine_locale selects the locale by looking at the "population
-        # percent" and this percentage has an higher amount in BE (68.%)
-        # compared to CH (21%)
+        # percent" and this percentage has an higher amount in LU (about 90%)
+        # compared to CA (about 30%).  The pair is chosen with a wide gap, the
+        # CLDR figures of closer pairs (e.g. BE and CH) change between babel
+        # releases.
 
-        self.assertEqual(locales.match_locale('fr', locale_tag_list), 'fr-BE')
+        self.assertEqual(locales.match_locale('fr', locale_tag_list), 'fr-LU')
