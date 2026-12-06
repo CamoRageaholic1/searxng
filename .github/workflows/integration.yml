@@ -24,7 +24,16 @@ jobs:
     - name: Install Ubuntu packages
       run: |
         sudo ./utils/searxng.sh install packages
-        sudo apt install firefox
+        # The firefox package of ubuntu-24.04 only installs a snap, which the
+        # geckodriver of the browser tests cannot start.  Install the deb
+        # package from Mozilla's APT repository instead.
+        sudo install -d -m 0755 /etc/apt/keyrings
+        wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc > /dev/null
+        gpg -n -q --import --import-options import-show /etc/apt/keyrings/packages.mozilla.org.asc | grep -q 35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3
+        echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main" | sudo tee /etc/apt/sources.list.d/mozilla.list > /dev/null
+        printf 'Package: *\nPin: origin packages.mozilla.org\nPin-Priority: 1000\n' | sudo tee /etc/apt/preferences.d/mozilla > /dev/null
+        sudo apt-get update
+        sudo apt-get install -y firefox
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
@@ -45,11 +54,7 @@ jobs:
         make V=1 install
         make V=1 gecko.driver
     - name: Run tests
-      # Firefox is a snap on ubuntu-24.04 and cannot read a profile in /tmp,
-      # geckodriver has to create it below the home directory
-      run: |
-        mkdir -p "$HOME/tmp"
-        TMPDIR="$HOME/tmp" make V=1 ci.test
+      run: make V=1 ci.test
     - name: Test coverage
       run: make V=1 test.coverage
     - name: Store coverage result
