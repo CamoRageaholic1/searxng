@@ -45,7 +45,11 @@ jobs:
         make V=1 install
         make V=1 gecko.driver
     - name: Run tests
-      run: make V=1 ci.test
+      # Firefox is a snap on ubuntu-24.04 and cannot read a profile in /tmp,
+      # geckodriver has to create it below the home directory
+      run: |
+        mkdir -p "$HOME/tmp"
+        TMPDIR="$HOME/tmp" make V=1 ci.test
     - name: Test coverage
       run: make V=1 test.coverage
     - name: Store coverage result
