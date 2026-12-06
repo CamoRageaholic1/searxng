@@ -2,8 +2,6 @@
 
 module.exports = function (grunt) {
 
-  const eachAsync = require('each-async');
-
   function file_exists (filepath) {
     // filter function to exit grunt task with error if a (src) file not exists
     if (!grunt.file.exists(filepath)) {
@@ -35,7 +33,7 @@ module.exports = function (grunt) {
     },
     eslint: {
       options: {
-        overrideConfigFile: '.eslintrc.json',
+        overrideConfigFile: 'eslint.config.js',
         failOnError: true,
         fix: grunt.option('fix')
       },
@@ -142,7 +140,7 @@ module.exports = function (grunt) {
     image: {
       svg4web: {
         options: {
-          svgo: ['--config', 'svg4web.svgo.js']
+          svgoConfig: './svg4web.svgo.js'
         },
         files: {
           '<%= _templates %>/simple/searxng-wordmark.min.svg': '<%= _brand %>/searxng-wordmark.svg',
@@ -152,7 +150,7 @@ module.exports = function (grunt) {
       },
       favicon: {
         options: {
-          svgo: ['--config', 'svg4favicon.svgo.js']
+          svgoConfig: './svg4favicon.svgo.js'
         },
         files: {
           'img/favicon.svg': '<%= _brand %>/searxng-wordmark.svg'
@@ -195,6 +193,22 @@ module.exports = function (grunt) {
         dest: '../../../templates/simple/icons.html',
       },
     },
+  });
+
+  grunt.registerMultiTask('image', 'Optimize SVG files with svgo', function () {
+    // replaces grunt-image, which starts a svgo binary that no longer exists
+    // in svgo 4
+    const svgo = require('svgo'), path = require('path');
+    const config = require(path.resolve(this.options().svgoConfig));
+    this.files.forEach((file) => {
+      if (file.src.length != 1) {
+        grunt.fail.fatal('this task supports only one source per destination');
+      }
+      const svgContent = grunt.file.read(file.src[0], { encoding: 'utf8' });
+      const svgoResult = svgo.optimize(svgContent, { path: file.src[0], ...config });
+      grunt.file.write(file.dest, svgoResult.data, { encoding: 'utf8' });
+      grunt.log.ok(file.src[0] + ' -> ' + file.dest + ' (' + svgContent.length + ' -> ' + svgoResult.data.length + ' bytes)');
+    });
   });
 
   grunt.registerMultiTask('svg2jinja', 'Create Jinja2 macro', function () {
@@ -255,10 +269,10 @@ module.exports = function (grunt) {
 
   grunt.registerMultiTask('svg2png', 'Convert SVG to PNG', function () {
     const sharp = require('sharp'), done = this.async();
-    eachAsync(this.files, async (file, _index, next) => {
-      try {
+    (async () => {
+      for (const file of this.files) {
         if (file.src.length != 1) {
-          next("this task supports only one source per destination");
+          throw new Error("this task supports only one source per destination");
         }
         const info = await sharp(file.src[0])
           .png({
@@ -268,25 +282,16 @@ module.exports = function (grunt) {
           })
           .toFile(file.dest);
         grunt.log.ok(file.dest + ' created (' + info.size + ' bytes, ' + info.width + 'px * ' + info.height + 'px)');
-        next();
-      } catch (error) {
-        grunt.fatal(error);
-        next(error);
       }
-    }, error => {
-      if (error) {
-        grunt.fatal(error);
-        done(error);
-      } else {
-        done();
-      }
+    })().then(() => done(), (error) => {
+      grunt.fatal(error);
+      done(error);
     });
   });
 
   grunt.loadNpmTasks('grunt-contrib-watch');
   grunt.loadNpmTasks('grunt-contrib-copy');
   grunt.loadNpmTasks('grunt-contrib-uglify');
-  grunt.loadNpmTasks('grunt-image');
   grunt.loadNpmTasks('grunt-contrib-less');
   grunt.loadNpmTasks('grunt-contrib-cssmin');
   grunt.loadNpmTasks('grunt-stylelint');
