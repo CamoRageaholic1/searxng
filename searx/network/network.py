@@ -285,6 +285,8 @@ class Network:
                 if retries <= 0:
                     raise e
             retries -= 1
+        # unreachable: the loop above always returns or raises
+        return None  # pragma: no cover
 
     async def request(self, method, url, **kwargs):
         return await self.call_client(False, method, url, **kwargs)
