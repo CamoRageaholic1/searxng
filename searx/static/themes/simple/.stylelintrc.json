@@ -21,6 +21,7 @@
     "selector-not-notation": null,
     "at-rule-no-vendor-prefix": null,
     "selector-no-vendor-prefix": null,
-    "at-rule-prelude-no-invalid": null
+    "at-rule-prelude-no-invalid": null,
+    "value-no-invalid": null
   }
 }
