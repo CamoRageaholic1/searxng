@@ -8,6 +8,12 @@ updates:
       day: "friday"
     open-pull-requests-limit: 5
     target-branch: "master"
+    ignore:
+      # httpx-socks 0.13.1 (the latest release) requires httpx<0.29, so an
+      # httpx 0.29 update cannot be installed. Remove this once httpx-socks
+      # supports httpx 0.29.
+      - dependency-name: "httpx"
+        versions: [">=0.29"]
   - package-ecosystem: "npm"
     directory: "/searx/static/themes/simple"
     schedule:
